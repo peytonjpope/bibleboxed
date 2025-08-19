@@ -1,0 +1,47 @@
+<.header>
+  Book {@book.id}
+  <:subtitle>This is a book record from your database.</:subtitle>
+  <:actions>
+    <.link patch={~p"/books/#{@book}/show/edit"} phx-click={JS.push_focus()}>
+      <.button>Edit book</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<.list>
+  <:item title="Title">{@book.title}</:item>
+  <:item title="Description">{@book.description}</:item>
+  <:item title="Written date">{@book.written_date}</:item>
+  <:item title="Length">{@book.length}</:item>
+  <:item title="Category">{@book.category.name}</:item>
+  <:item title="Authors">
+    <%= if @book.book_authors && length(@book.book_authors) > 0 do %>
+      <%= for book_author <- @book.book_authors do %>
+        <%= if book_author.author do %>
+          <%= book_author.author.name %>
+          <%= if book_author.authorship_note do %>
+            (<%= book_author.authorship_note %>)
+          <% end %>
+        <% else %>
+          Unknown
+        <% end %>
+        <%= unless book_author == List.last(@book.book_authors) do %>, <% end %>
+      <% end %>
+    <% else %>
+      None
+    <% end %>
+  </:item>
+</.list>
+
+<.back navigate={~p"/books"}>Back to books</.back>
+
+<.modal :if={@live_action == :edit} id="book-modal" show on_cancel={JS.patch(~p"/books/#{@book}")}>
+  <.live_component
+    module={BibleboxedWeb.BookLive.FormComponent}
+    id={@book.id}
+    title={@page_title}
+    action={@live_action}
+    book={@book}
+    patch={~p"/books/#{@book}"}
+  />
+</.modal>

@@ -1,0 +1,67 @@
+<header class="px-4 sm:px-6 lg:px-8">
+  <div class="flex items-center justify-between border-b border-zinc-100 py-3 text-sm">
+    <div class="flex items-center gap-4">
+      <a href="/" class="text-xl font-bold">BibleBoxed</a>
+    </div>
+    
+    <%= if assigns[:current_user] do %>
+      <div class="flex items-center gap-4">
+        <span class="text-zinc-900">Welcome, <%= @current_user.username || @current_user.email %>!</span>
+        <%= if @current_user.is_admin do %>
+          <span class="px-2 py-1 text-xs bg-red-100 text-red-800 rounded">Admin</span>
+        <% end %>
+        <.link 
+          href={~p"/auth/logout"} 
+          method="delete" 
+          class="text-zinc-900 hover:text-zinc-700"
+        >
+          Logout
+        </.link>
+      </div>
+    <% else %>
+      <div class="flex items-center gap-4">
+        <.link href={~p"/auth/login"} class="text-zinc-900 hover:text-zinc-700">
+          Login
+        </.link>
+      </div>
+    <% end %>
+  </div>
+</header>
+
+<div class="max-w-4xl mx-auto p-8">
+  <div class="text-center mb-8">
+    <h1 class="text-3xl font-bold mb-2">Home</h1>
+</div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="border p-4 rounded">
+      <h3 class="font-semibold mb-3">Content</h3>
+      <ul class="space-y-1">
+        <li><a href="/books" class="text-blue-600 hover:underline">Books</a></li>
+        <li><a href="/authors" class="text-blue-600 hover:underline">Authors</a></li>
+        <li><a href="/categories" class="text-blue-600 hover:underline">Categories</a></li>
+      </ul>
+    </div>
+
+    <div class="border p-4 rounded">
+      <h3 class="font-semibold mb-3">Community</h3>
+      <ul class="space-y-1">
+        <li><a href="/users" class="text-blue-600 hover:underline">Users</a></li>
+        <li><a href="/lists" class="text-blue-600 hover:underline">Lists</a></li>
+        <li><a href="/logs" class="text-blue-600 hover:underline">Logs</a></li>
+      </ul>
+    </div>
+
+    <div class="border p-4 rounded">
+      <h3 class="font-semibold mb-3">Admin</h3>
+      <ul class="space-y-1">
+        <li><a href="/users/new" class="text-blue-600 hover:underline">Add User</a></li>
+        <li><a href="/books/new" class="text-blue-600 hover:underline">Add Book</a></li>
+        <li><a href="/authors/new" class="text-blue-600 hover:underline">Add Author</a></li>
+        <li><a href="/categories/new" class="text-blue-600 hover:underline">Add Category</a></li>
+        <li><a href="/lists/new" class="text-blue-600 hover:underline">Create List</a></li>
+        <li><a href="/logs/new" class="text-blue-600 hover:underline">Create Log</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
